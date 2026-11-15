@@ -18,6 +18,15 @@
   <ul id="todo-list"></ul>
 </section>
 
+<section>
+  <h2>Study timer</h2>
+  <form id="timer-form">
+    <select id="timer-class"><option>CS 180</option><option>CS 193</option><option>MA 162</option></select>
+    <button id="timer-button">Start</button>
+  </form>
+  <p id="timer-status"></p>
+</section>
+
 <script>
 // localStorage instead of a server + json file since it's only me on one computer and it means nothing to install
 const KEY = "studylog";
@@ -63,7 +72,36 @@ $("todo-form").addEventListener("submit", (e) => {
   renderTodos();
 });
 
+function renderTimer() {
+  const running = data.active;
+  $("timer-button").textContent = running ? "Stop" : "Start";
+  $("timer-class").disabled = !!running;
+  if (running) $("timer-class").value = running.cls;
+  $("timer-status").textContent = running
+    ? `studying ${running.cls} for ${Math.floor((Date.now() - running.start) / 60000)} min`
+    : "no timer running";
+}
+
+$("timer-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (data.active) {
+    const minutes = Math.round((Date.now() - data.active.start) / 60000);
+    data.sessions = data.sessions || [];
+    data.sessions.push({ cls: data.active.cls, start: data.active.start, minutes });
+    delete data.active;
+    e.target.reset();
+  } else {
+    // save the start time instead of counting up with setInterval so the timer keeps going if the tab closes
+    data.active = { cls: $("timer-class").value, start: Date.now() };
+  }
+  save();
+  renderTimer();
+});
+
 renderTodos();
+renderTimer();
+// every 30s is enough since the timer only shows minutes
+setInterval(renderTimer, 30000);
 </script>
 </body>
 </html>
