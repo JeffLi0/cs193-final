@@ -27,6 +27,13 @@
   <p id="timer-status"></p>
 </section>
 
+<section>
+  <h2>This week</h2>
+  <ul id="week-hours"></ul>
+  <h3>Upcoming</h3>
+  <ul id="week-due"></ul>
+</section>
+
 <script>
 // localStorage instead of a server + json file since it's only me on one computer and it means nothing to install
 const KEY = "studylog";
@@ -56,7 +63,7 @@ function renderTodos() {
     const box = document.createElement("input");
     box.type = "checkbox";
     box.checked = t.done;
-    box.onchange = () => { t.done = box.checked; save(); renderTodos(); };
+    box.onchange = () => { t.done = box.checked; save(); render(); };
     const span = document.createElement("span");
     span.textContent = ` ${t.text} (${t.cls}, due ${t.due}) `;
     li.append(box, span);
@@ -69,7 +76,7 @@ $("todo-form").addEventListener("submit", (e) => {
   data.todos.push({ text: $("todo-text").value.trim(), cls: $("todo-class").value, due: $("todo-due").value, done: false });
   save();
   e.target.reset();
-  renderTodos();
+  render();
 });
 
 function renderTimer() {
@@ -95,11 +102,49 @@ $("timer-form").addEventListener("submit", (e) => {
     data.active = { cls: $("timer-class").value, start: Date.now() };
   }
   save();
-  renderTimer();
+  render();
 });
 
-renderTodos();
-renderTimer();
+function startOfWeek() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  // getDay() treats sunday as day 0 so shift it to make weeks start on monday
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d.getTime();
+}
+
+function fillList(id, lines, empty) {
+  const list = $(id);
+  list.innerHTML = "";
+  for (const line of lines.length ? lines : [empty]) {
+    const li = document.createElement("li");
+    li.textContent = line;
+    list.append(li);
+  }
+}
+
+function renderWeek() {
+  const totals = {};
+  for (const s of data.sessions || []) {
+    if (s.start >= startOfWeek()) totals[s.cls] = (totals[s.cls] || 0) + s.minutes;
+  }
+  fillList("week-hours",
+    Object.entries(totals).map(([cls, min]) => `${cls}: ${Math.floor(min / 60)}h ${min % 60}m`),
+    "no study time logged this week");
+
+  // due dates are yyyy-mm-dd strings so a plain string compare sorts them by date
+  const upcoming = data.todos.filter((t) => !t.done).sort((a, b) => a.due.localeCompare(b.due));
+  fillList("week-due", upcoming.map((t) => `${t.due}: ${t.text} (${t.cls})`), "nothing due");
+}
+
+// just redraw everything after a change since one change can affect every section
+function render() {
+  renderTodos();
+  renderTimer();
+  renderWeek();
+}
+
+render();
 // every 30s is enough since the timer only shows minutes
 setInterval(renderTimer, 30000);
 </script>
