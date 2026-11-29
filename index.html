@@ -58,7 +58,7 @@ function renderTodos() {
   const list = $("todo-list");
   list.innerHTML = "";
   if (data.todos.length === 0) list.innerHTML = "<li>no to-dos yet</li>";
-  data.todos.forEach((t) => {
+  data.todos.forEach((t, i) => {
     const li = document.createElement("li");
     const box = document.createElement("input");
     box.type = "checkbox";
@@ -66,7 +66,10 @@ function renderTodos() {
     box.onchange = () => { t.done = box.checked; save(); render(); };
     const span = document.createElement("span");
     span.textContent = ` ${t.text} (${t.cls}, due ${t.due}) `;
-    li.append(box, span);
+    const del = document.createElement("button");
+    del.textContent = "delete";
+    del.onclick = () => { data.todos.splice(i, 1); save(); render(); };
+    li.append(box, span, del);
     list.append(li);
   });
 }
