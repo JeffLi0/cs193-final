@@ -13,6 +13,7 @@
     <input id="todo-text" placeholder="task" required>
     <select id="todo-class"><option>CS 180</option><option>CS 193</option><option>MA 162</option><option>SCLA 101</option></select>
     <input id="todo-due" type="date" required>
+    <label><input id="todo-weekly" type="checkbox"> weekly</label>
     <button>Add</button>
   </form>
   <ul id="todo-list"></ul>
@@ -54,6 +55,13 @@ function save() {
 const data = load();
 const $ = (id) => document.getElementById(id);
 
+function addWeek(due) {
+  // T00:00 makes it parse as local time, a bare yyyy-mm-dd parses as utc and can land a day early
+  const d = new Date(due + "T00:00");
+  d.setDate(d.getDate() + 7);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 function renderTodos() {
   const list = $("todo-list");
   list.innerHTML = "";
@@ -63,9 +71,19 @@ function renderTodos() {
     const box = document.createElement("input");
     box.type = "checkbox";
     box.checked = t.done;
-    box.onchange = () => { t.done = box.checked; save(); render(); };
+    box.onchange = () => {
+      t.done = box.checked;
+      // add next week's copy when a weekly to-do gets checked off instead of storing a schedule
+      // so recurring ones are just normal to-dos. nextAdded stops unchecking and rechecking from making duplicates
+      if (t.weekly && t.done && !t.nextAdded) {
+        data.todos.push({ ...t, due: addWeek(t.due), done: false });
+        t.nextAdded = true;
+      }
+      save();
+      render();
+    };
     const span = document.createElement("span");
-    span.textContent = ` ${t.text} (${t.cls}, due ${t.due}) `;
+    span.textContent = ` ${t.text} (${t.cls}, due ${t.due}${t.weekly ? ", weekly" : ""}) `;
     const del = document.createElement("button");
     del.textContent = "delete";
     del.onclick = () => { data.todos.splice(i, 1); save(); render(); };
@@ -76,7 +94,7 @@ function renderTodos() {
 
 $("todo-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  data.todos.push({ text: $("todo-text").value.trim(), cls: $("todo-class").value, due: $("todo-due").value, done: false });
+  data.todos.push({ text: $("todo-text").value.trim(), cls: $("todo-class").value, due: $("todo-due").value, weekly: $("todo-weekly").checked, done: false });
   save();
   e.target.reset();
   render();
