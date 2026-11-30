@@ -11,7 +11,7 @@
   <h2>To-dos</h2>
   <form id="todo-form">
     <input id="todo-text" placeholder="task" required>
-    <select id="todo-class"><option>CS 180</option><option>CS 193</option><option>MA 162</option></select>
+    <select id="todo-class"><option>CS 180</option><option>CS 193</option><option>MA 162</option><option>SCLA 101</option></select>
     <input id="todo-due" type="date" required>
     <button>Add</button>
   </form>
@@ -21,7 +21,7 @@
 <section>
   <h2>Study timer</h2>
   <form id="timer-form">
-    <select id="timer-class"><option>CS 180</option><option>CS 193</option><option>MA 162</option></select>
+    <select id="timer-class"><option>CS 180</option><option>CS 193</option><option>MA 162</option><option>SCLA 101</option></select>
     <button id="timer-button">Start</button>
   </form>
   <p id="timer-status"></p>
@@ -35,7 +35,7 @@
 </section>
 
 <script>
-// localStorage instead of a server + json file since it's only me on one computer and it means nothing to install
+// localStorage instead of vars so the data persists across page reloads
 const KEY = "studylog";
 
 // fall back to empty data if localStorage has bad json so the page still loads
