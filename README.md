@@ -46,7 +46,7 @@ Add `hw 10.3`, `MA 162`, `2026-12-01`. Start the timer for `MA 162`, then stop i
 
 ## Demo
 
-[Video walkthrough](LINK_TO_VIDEO)
+[Video walkthrough](https://youtu.be/E5sf6LKXsLQ)
 
 ## Author
 
