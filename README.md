@@ -1,5 +1,5 @@
 # studylog
-A study tracker web page with a to-do list and a study timer that runs right in your browser.
+A study tracker with a to-do list and a timer that runs in the browser.
 
 ## The Problem
 
@@ -7,22 +7,17 @@ I have a lot of things to keep track of over a lot of different platforms. For s
 
 ## How It Works
 
-studylog is one file, `index.html`. You open it in a browser and it shows three sections: your to-dos (each with a class and a due date), a study timer, and a summary of this week. When you add or change anything, the page saves it to the browser's localStorage, so it's still there when you close and reopen the page. The timer saves the time you pressed Start instead of counting in the background, so it keeps going even if you close the tab. The weekly section adds up your timed sessions per class since Monday and lists to-dos you haven't finished, soonest due first.
+It's one file, `index.html`. You add to-dos with a class and due date, time your study sessions, and see your hours per class for the week. Everything saves to localStorage.
 
 ![System diagram](system-diagram.png)
 
-My original plan and priorities are in the [Eisenhower Matrix](eisenhower-matrix.pdf).
-
-### What changed from the plan
-
-The original plan was an Express server on localhost:3000 that saved to a JSON file. I dropped the server because the browser's localStorage can save everything on its own, so the whole app fits in one file and there's nothing to install. Because of that I also didn't need Day.js or Jest. Logging hours by hand turned into the timer only, since the timer already records every session.
+[Eisenhower Matrix](eisenhower-matrix.pdf)
 
 ## Tech Stack
 
-- **Language:** HTML, CSS, JavaScript
-- **Libraries:** none
-- **External tools:** a web browser, Git, GitHub, draw.io
-- **Data storage:** the browser's localStorage
+- HTML, CSS, JavaScript
+- No libraries
+- Data is saved in localStorage
 
 ## Setup
 
@@ -32,27 +27,22 @@ cd cs193-final
 open index.html
 ```
 
-On Windows use `start index.html`, on Linux use `xdg-open index.html`, or just double-click `index.html`. Any modern browser works.
-
 ### Example
 
-1. Under To-dos, type `hw 10.3`, class `MA 162`, pick due date `2026-12-01`, and press Add. The list shows `hw 10.3 (MA 162, due 2026-12-01)`.
-2. Under Study timer, type `MA 162` and press Start. The status reads `studying MA 162 for 0 min` and the button changes to Stop.
-3. Press Stop after studying. Under This week you'll see `MA 162: 1h 5m` (for a 65 minute session), and under Upcoming `2026-12-01: hw 10.3 (MA 162)`.
-4. Check the box next to `hw 10.3`. It gets crossed out and drops off the Upcoming list.
-5. Press Add with a field empty and the browser asks you to fill it in instead of saving.
+Add `hw 10.3`, `MA 162`, `2026-12-01`. Start the timer for `MA 162`, then stop it. This week shows `MA 162: 1h 5m` and upcoming shows `2026-12-01: hw 10.3 (MA 162)`.
 
 ## Roadmap
 
 - [x] Add to-dos with a class and due date
-- [x] Check off and delete to-dos
-- [x] Study timer that survives a page refresh
-- [x] Weekly view of hours per class and upcoming to-dos (Schedule feature, built on `feature/weekly-view`)
-- [ ] Pull assignments from Brightspace and Ed automatically
+- [x] Check off to-dos
+- [x] Study timer
+- [x] Weekly hours per class and upcoming to-dos
+- [x] Delete a to-do
+- [ ] Pull assignments from Brightspace and Ed
 - [ ] Reminders before something is due
 - [ ] Charts of study time per class
 - [ ] Edit a to-do
-- [ ] Recurring to-dos (weekly homework, club meetings)
+- [ ] Recurring to-dos
 
 ## Demo
 
