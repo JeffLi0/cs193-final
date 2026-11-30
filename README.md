@@ -7,7 +7,7 @@ I have a lot of things to keep track of over a lot of different platforms. For s
 
 ## How It Works
 
-It's one file, `index.html`. You add to-dos with a class and due date, time your study sessions, and see your hours per class for the week. Everything saves to localStorage.
+It's one file, `index.html`. You add to-dos with a class and due date (or make them repeat weekly), time your study sessions, and see your hours per class for the week. Everything saves to localStorage.
 
 ![System diagram](system-diagram.png)
 
@@ -38,11 +38,11 @@ Add `hw 10.3`, `MA 162`, `2026-12-01`. Start the timer for `MA 162`, then stop i
 - [x] Study timer
 - [x] Weekly hours per class and upcoming to-dos
 - [x] Delete a to-do
+- [x] Weekly recurring to-dos
 - [ ] Pull assignments from Brightspace and Ed
 - [ ] Reminders before something is due
 - [ ] Charts of study time per class
 - [ ] Edit a to-do
-- [ ] Recurring to-dos
 
 ## Demo
 
